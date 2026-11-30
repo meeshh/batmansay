@@ -28,5 +28,6 @@ export default [
   ['hush', 2],
   ['zsasz', 2],
   ['firefly', 3],
+  ['gargoyle', 2],
   ['default', 3],
 ];
