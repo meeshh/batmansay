@@ -42,6 +42,18 @@ test('-r shows a character', () => {
   assert.ok(run(['-r', 'hi']).length > 0);
 });
 
+test('-f shows the rarity stars', () => {
+  const out = run(['-f', 'joker', 'hi']);
+  assert.match(out, /JOKER\s+⭐⭐⭐ /);
+  assert.doesNotMatch(out, /NOT AVAILABLE/);
+});
+
+test('-r shows rarity stars', () => {
+  const out = run(['-r', 'hi']);
+  assert.match(out, /⭐/);
+  assert.doesNotMatch(out, /NOT AVAILABLE/);
+});
+
 test('--help lists every flag', () => {
   const help = run(['--help']);
   for (const flag of ['-f', '-l', '-r', '-n', '-W', '--think']) {
