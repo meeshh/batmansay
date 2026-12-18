@@ -23,7 +23,8 @@ const chooseRandom = (data) => {
   return data[data.length - 1];
 };
 
-const [chosenCharacter, chosenWeight] = chooseRandom(characters);
+const weights = new Map(characters);
+const [chosenCharacter] = chooseRandom(characters);
 
 function pickCharacter(options) {
   const available = chars.listSync();
@@ -39,10 +40,7 @@ async function buildCharacter(options) {
   const displayName = name === 'default' ? DEFAULT : name;
   const quotesModule = await import(`./quotes/${displayName}.js`);
 
-  const stars =
-    options.f || options.r
-      ? '* NOT AVAILABLE WITH -f OR -r OPTIONS'
-      : '⭐'.repeat(11 - chosenWeight);
+  const stars = '⭐'.repeat(11 - weights.get(name));
 
   console.log(
     chalk.bgRed.white(` ${displayName.toUpperCase()} `),
