@@ -4,8 +4,8 @@
 
 `batmansay` is an adaptation of the Unix program cowsay. Instead of a cow it prints coloured ASCII art of a character from the Batman universe, with a speech balloon holding one of their famous quotes or your own text. It ships two commands, `batmansay` and `batmanthink`, plus a small JavaScript library.
 
-![batmanthink with Batman](https://github.com/meeshh/batmansay/blob/main/images/hero-think.png?raw=true)
-![A failed build piped into batmansay](https://github.com/meeshh/batmansay/blob/main/images/hero-pipe.png?raw=true)
+![batmanthink with Batman](images/hero-think.svg)
+![A failed build piped into batmansay](images/hero-pipe.svg)
 
 ## What it does
 
@@ -57,10 +57,10 @@ const names = await list();
 
 ## Gallery
 
-|                                                                                                 |                                                                                               |                                                                                                       |
-| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| ![batman](https://github.com/meeshh/batmansay/blob/main/images/gallery-batman.png?raw=true)     | ![joker](https://github.com/meeshh/batmansay/blob/main/images/gallery-joker.png?raw=true)     | ![harleyquinn](https://github.com/meeshh/batmansay/blob/main/images/gallery-harleyquinn.png?raw=true) |
-| ![catwoman](https://github.com/meeshh/batmansay/blob/main/images/gallery-catwoman.png?raw=true) | ![riddler](https://github.com/meeshh/batmansay/blob/main/images/gallery-riddler.png?raw=true) | ![firefly](https://github.com/meeshh/batmansay/blob/main/images/gallery-firefly.png?raw=true)         |
+|                                          |                                        |                                                |
+| ---------------------------------------- | -------------------------------------- | ---------------------------------------------- |
+| ![batman](images/gallery-batman.svg)     | ![joker](images/gallery-joker.svg)     | ![harleyquinn](images/gallery-harleyquinn.svg) |
+| ![catwoman](images/gallery-catwoman.svg) | ![riddler](images/gallery-riddler.svg) | ![firefly](images/gallery-firefly.svg)         |
 
 ## Contributing
 

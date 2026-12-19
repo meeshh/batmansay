@@ -32,7 +32,7 @@ yarn install
 | `yarn format`         | Formats the code with Biome                                                                   |
 | `yarn test`           | Runs `node --test` over `test/*.test.js`                                                      |
 | `yarn preview <name>` | Prints a character's art without colours under a column ruler; exits 1 on trailing whitespace |
-| `yarn screenshots`    | Regenerates the README PNGs in `images/` (needs `freeze`)                                     |
+| `yarn screenshots`    | Regenerates the README SVGs in `images/`                                                      |
 
 Run `yarn lint` and `yarn test` before committing. Code style is 2 spaces, single quotes and an 80-column width.
 
@@ -82,16 +82,15 @@ The repository and `npm-publish.yml` must be listed under Trusted publishers on 
 
 ## Screenshots
 
-The PNGs in `images/` are generated from the real CLI output with [freeze](https://github.com/charmbracelet/freeze), an external tool that is not a dependency.
+The SVGs in `images/` are generated from the real CLI output, so they always match what the CLI prints. No external tool is needed.
 
 ```bash
-brew install charmbracelet/tap/freeze
 yarn screenshots
 ```
 
-`yarn screenshots` (`scripts/screenshots.js`) forces colours, passes `-W 40` and a fixed message to every shot so the output is deterministic, and writes:
+`yarn screenshots` (`scripts/screenshots.js`) forces colours, passes `-W 60` and a fixed message to every shot so the output is deterministic, and renders the ANSI output (foreground and background colours) to an SVG terminal window. It writes:
 
-- `images/hero-think.png` and `images/hero-pipe.png`, used at the top of the README.
-- `images/gallery-<name>.png` for batman, joker, harleyquinn, catwoman, riddler and firefly.
+- `images/hero-think.svg` and `images/hero-pipe.svg`, used at the top of the README.
+- `images/gallery-<name>.svg` for batman, joker, harleyquinn, catwoman, riddler and firefly.
 
-To add a shot, add an entry to the `shots` array in `scripts/screenshots.js` (and its quote to the `quotes` map), run the script, and reference the new file from the README. All shots share the `FREEZE_FLAGS` constant, so change the look there.
+To add a shot, add an entry to the `shots` array in `scripts/screenshots.js` (and its quote to the `quotes` map), run the script, and reference the new file from the README with a relative path such as `images/<file>.svg`. All shots share the constants at the top of the script (font size, cell size, padding and the Dracula palette), so change the look there.
