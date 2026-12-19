@@ -15,7 +15,7 @@ Yarn 4 via Corepack (`corepack enable`); never use npm for dependencies.
 - `echo hi | node cli.js -f joker`: try the CLI
 - `yarn preview joker`: print a character's art without colours under a
   column ruler, with each line's mid-point; exits 1 on trailing whitespace
-- `yarn screenshots`: regenerate the README PNGs in `images/` (needs `freeze`)
+- `yarn screenshots`: regenerate the README SVGs in `images/`
 
 Run `yarn lint && yarn test` before every commit.
 
